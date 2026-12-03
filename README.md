@@ -1,7 +1,7 @@
 # Krypto2026
 
 Školní úkoly z kryptografie. Každý úkol je **samostatná aplikace** v C# s grafickým rozhraním
-([Avalonia UI](https://avaloniaui.net/) 11, .NET 8), která běží na macOS i Windows.
+([Avalonia UI](https://avaloniaui.net/) 11, .NET 10), která běží na macOS i Windows.
 Šifry jsou naprogramované ručně, bez kryptografických knihoven.
 
 ## Úkoly
@@ -42,7 +42,7 @@ Ruční zadání matice: zadané znaky jsou zvýrazněné, zbytek se doplní pod
 
 ## Spuštění
 
-Potřebuješ [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). Z kořene repa:
+Potřebuješ [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). Z kořene repa:
 
 ```bash
 dotnet run --project U01_Affine

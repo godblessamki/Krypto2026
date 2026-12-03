@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
-    <!-- když počítač nemá .NET 8, spustí se aplikace na novější verzi -->
-    <RollForward>Major</RollForward>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- NU1903: závislost Avalonie jen pro Linux (Tmds.DBus.Protocol), na macOS a Windows se nepoužívá -->
+    <NoWarn>$(NoWarn);NU1903</NoWarn>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>

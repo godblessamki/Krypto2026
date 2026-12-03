@@ -121,7 +121,7 @@ Pravidlo: knihovna smí počítat **matematiku a hash**, ale nesmí za mě **ši
 GUI kód neobhajuji, takže tady nemusí být kód extra jednoduchý. Priorita je, aby **všechny aplikace
 vypadaly a chovaly se skoro stejně** a lišily se jen ovládacími prvky specifickými pro danou šifru.
 
-- Struktura jako `dotnet new avalonia.app`, ale Avalonia 11 a .NET 8 (nainstalovaná šablona je novější,
+- Struktura jako `dotnet new avalonia.app`, ale Avalonia 11.3.6 a .NET 10 (nainstalovaná šablona je pro Avalonii 12,
   takže nový úkol vychází z U01). Code-behind stačí, MVVM není potřeba.
 - GUI jen čte vstupy → volá Cipher třídu → zobrazuje výsledek. **Žádná logika šifry v GUI.**
 - Všechny úkoly mají **stejný `MainWindow.axaml`** až na panel s klíčem/parametry a případnou tabulku.
