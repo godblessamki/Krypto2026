@@ -21,8 +21,8 @@
     <SolidColorBrush x:Key="TurquoiseBrush" Color="#3FE0D0" />
     <SolidColorBrush x:Key="ErrorBrush" Color="#FF8A8A" />
 
-    <!-- font pro nadpisy a tlačítka (Titan One, licence OFL); relativní cesta, aby kopie fungovala v každém úkolu -->
-    <FontFamily x:Key="TitleFont">/Assets/Fonts#Titan One</FontFamily>
+    <!-- font pro nadpisy a tlačítka (Paytone One, licence OFL); relativní cesta, aby kopie fungovala v každém úkolu -->
+    <FontFamily x:Key="TitleFont">/Assets/Fonts#Paytone One</FontFamily>
 
     <!-- tlačítka ve stylu Liquid Glass: průhledná barevná výplň, odlesk nahoře, světlý obrys -->
     <LinearGradientBrush x:Key="GlassMagentaBrush" StartPoint="0%,0%" EndPoint="0%,100%">

@@ -40,7 +40,7 @@ _shared/                     ← ZDROJ PRAVDY pro společný kód (nikdy se neko
     ViceCityTheme.axaml      ← barvy, gradient, styly tlačítek a polí
   Assets/
     wallpaper.jpg            ← tapeta (zmenšená, pro banner)
-    Fonts/                   ← Titan One (.ttf) + OFL.txt
+    Fonts/                   ← Paytone One (.ttf) + OFL.txt
 scripts/
   sync-shared.sh             ← zkopíruje do úkolů soubory ze _shared podle jejich shared-files.txt
   check-shared.sh            ← ověří, že kopie ve všech úkolech jsou identické se _shared
@@ -147,8 +147,9 @@ Společné rozložení:
   `secondary` oranžová s tmavým textem), odlesk na horním okraji, světlý obrys, měkký stín, plně zaoblená.
   Hover (jasnější, lehce větší) a stisk (lehce menší) přes `:pointerover` a `:pressed`
   v `ViceCityTheme.axaml`. Skutečný backdrop blur Avalonia 11 nemá, sklo se napodobuje vrstvami průhlednosti.
-- Fonty: **Titan One** (Google Fonts, licence OFL; Lilita One nemá české háčky) pro banner, nadpisy panelů
-  a tlačítka, **Inter** ze šablony pro všechen ostatní text (pole, popisky, výstup).
+- Fonty: **Paytone One** (Google Fonts, licence OFL) pro banner, nadpisy panelů a tlačítka, **Inter** ze šablony
+  pro všechen ostatní text (pole, popisky, výstup). Lilita One nemá české háčky a u Titan One splývá „í“ s „i“
+  (čárka je ve stejné výšce jako tečka), proto se nepoužívají. Nový font se musí ověřit na vykresleném okně.
   Soubory fontu a `OFL.txt` jsou v `_shared/Assets/Fonts/` a patří do `shared-files.txt` každého úkolu.
 
 ## 6. Ověření
