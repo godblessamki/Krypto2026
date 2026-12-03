@@ -1,0 +1,8 @@
+Shared/Alphabet.cs
+Shared/TextFilter.cs
+Shared/OutputFormat.cs
+Shared/CharMatrix.cs
+Styles/ViceCityTheme.axaml
+Assets/wallpaper.jpg
+Assets/Fonts/TitanOne-Regular.ttf
+Assets/Fonts/OFL.txt

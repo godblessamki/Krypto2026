@@ -1,0 +1,104 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="U03_ADFGVX.MainWindow"
+        Title="ADFGX / ADFGVX"
+        Width="1200" Height="760" MinWidth="1000" MinHeight="660"
+        WindowStartupLocation="CenterScreen">
+
+  <!-- šifrovací tabulka -->
+  <Window.Styles>
+    <Style Selector="Border.cell">
+      <Setter Property="Background" Value="{DynamicResource FieldBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderVioletBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Margin" Value="2" />
+      <Setter Property="Height" Value="30" />
+    </Style>
+    <Style Selector="Border.cell > TextBlock">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="FontSize" Value="15" />
+    </Style>
+    <Style Selector="Border.header > TextBlock">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="{DynamicResource TurquoiseBrush}" />
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="140,*,Auto,Auto">
+
+    <!-- banner -->
+    <Grid Grid.Row="0">
+      <Image Source="/Assets/wallpaper.jpg" Stretch="UniformToFill" />
+      <Border Classes="title">
+        <TextBlock Classes="title" Text="ADFGX / ADFGVX" />
+      </Border>
+    </Grid>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,330,*" Margin="16,16,16,0">
+
+      <!-- vstup -->
+      <Border Grid.Column="0" Classes="panel">
+        <Grid RowDefinitions="Auto,*,Auto,*">
+          <TextBlock Grid.Row="0" Classes="heading" Text="Vstupní text" />
+          <TextBox Grid.Row="1" x:Name="InputBox" Classes="area"
+                   Watermark="Otevřený nebo šifrový text" />
+          <TextBlock Grid.Row="2" Classes="label" Text="Filtrovaný text" />
+          <TextBox Grid.Row="3" x:Name="FilteredBox" Classes="area" IsReadOnly="True" />
+        </Grid>
+      </Border>
+
+      <!-- klíč: jediná část, která se mezi úkoly liší -->
+      <Border Grid.Column="1" Classes="panel" Margin="16,0">
+        <ScrollViewer>
+          <StackPanel>
+            <TextBlock Classes="heading" Text="Klíč" />
+            <TextBlock Classes="label" Margin="0,0,0,4" Text="Klíčové slovo (transpozice)" />
+            <TextBox x:Name="KeyBox" Text="CARGO" />
+            <TextBlock Classes="label" Text="Varianta" />
+            <WrapPanel>
+              <RadioButton x:Name="AdfgxCzechButton" GroupName="Variant" Content="ADFGX CZ" IsChecked="True" Margin="0,0,14,0" />
+              <RadioButton x:Name="AdfgxEnglishButton" GroupName="Variant" Content="ADFGX EN" Margin="0,0,14,0" />
+              <RadioButton x:Name="AdfgvxButton" GroupName="Variant" Content="ADFGVX" />
+            </WrapPanel>
+            <TextBlock Classes="label" Text="Šifrovací matice" />
+            <StackPanel Orientation="Horizontal" Spacing="14">
+              <RadioButton x:Name="RandomButton" GroupName="Mode" Content="Náhodná" IsChecked="True" />
+              <RadioButton x:Name="ManualButton" GroupName="Mode" Content="Ruční" />
+            </StackPanel>
+            <TextBox x:Name="MatrixBox" Margin="0,6,0,0" FontFamily="Menlo, Consolas, monospace"
+                     Watermark="Znaky matice po řádcích" />
+            <Button x:Name="GenerateButton" Classes="secondary" Content="Nová náhodná matice"
+                    HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="OnGenerateClick" />
+            <TextBlock x:Name="RemainingText" Classes="mono" TextWrapping="Wrap" Margin="0,8,0,8" />
+            <UniformGrid x:Name="TableGrid" />
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+
+      <!-- výstup -->
+      <Border Grid.Column="2" Classes="panel">
+        <Grid RowDefinitions="Auto,*">
+          <TextBlock Grid.Row="0" Classes="heading" Text="Výstup" />
+          <TextBox Grid.Row="1" x:Name="OutputBox" Classes="area" IsReadOnly="True" />
+        </Grid>
+      </Border>
+    </Grid>
+
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center"
+                Spacing="14" Margin="16">
+      <Button Content="Zašifrovat" Click="OnEncryptClick" />
+      <Button Content="Dešifrovat" Click="OnDecryptClick" />
+      <Button Content="Vymazat" Classes="secondary" Click="OnClearClick" />
+    </StackPanel>
+
+    <!-- stavový řádek -->
+    <Border Grid.Row="3" Background="{DynamicResource FieldBrush}" Padding="16,7">
+      <TextBlock x:Name="StatusText" Text="Připraveno." TextWrapping="Wrap" />
+    </Border>
+  </Grid>
+</Window>

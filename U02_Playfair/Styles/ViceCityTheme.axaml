@@ -1,0 +1,196 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Paleta odvozená z tapety (západ slunce) -->
+  <Styles.Resources>
+    <LinearGradientBrush x:Key="WindowGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+      <GradientStop Offset="0" Color="#2B1740" />
+      <GradientStop Offset="0.55" Color="#72395F" />
+      <GradientStop Offset="1" Color="#B0607F" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="PanelBrush" Color="#CC1E1030" />
+    <SolidColorBrush x:Key="FieldBrush" Color="#E6150B24" />
+    <SolidColorBrush x:Key="TextBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="LabelBrush" Color="#E3D3EE" />
+    <SolidColorBrush x:Key="MagentaBrush" Color="#D6337C" />
+    <SolidColorBrush x:Key="MagentaHoverBrush" Color="#B82568" />
+    <SolidColorBrush x:Key="OrangeBrush" Color="#FFA58A" />
+    <SolidColorBrush x:Key="OrangeHoverBrush" Color="#FF8F6E" />
+    <SolidColorBrush x:Key="DarkTextBrush" Color="#1E1030" />
+    <SolidColorBrush x:Key="BorderVioletBrush" Color="#8E7CA6" />
+    <SolidColorBrush x:Key="TurquoiseBrush" Color="#3FE0D0" />
+    <SolidColorBrush x:Key="ErrorBrush" Color="#FF8A8A" />
+
+    <!-- font pro nadpisy a tlačítka (Titan One, licence OFL); relativní cesta, aby kopie fungovala v každém úkolu -->
+    <FontFamily x:Key="TitleFont">/Assets/Fonts#Titan One</FontFamily>
+
+    <!-- tlačítka ve stylu Liquid Glass: průhledná barevná výplň, odlesk nahoře, světlý obrys -->
+    <LinearGradientBrush x:Key="GlassMagentaBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Offset="0" Color="#A6FF5FA2" />
+      <GradientStop Offset="1" Color="#80D6337C" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="GlassMagentaHoverBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Offset="0" Color="#CCFF73B0" />
+      <GradientStop Offset="1" Color="#B3E64590" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="GlassOrangeBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Offset="0" Color="#B3FFB39A" />
+      <GradientStop Offset="1" Color="#99FF8F6E" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="GlassOrangeHoverBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Offset="0" Color="#E6FFC2AE" />
+      <GradientStop Offset="1" Color="#CCFFA58A" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="GlassEdgeBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+      <GradientStop Offset="0" Color="#E6FFFFFF" />
+      <GradientStop Offset="1" Color="#33FFFFFF" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="GlassEdgeHoverBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+      <GradientStop Offset="0" Color="#FFFFFFFF" />
+      <GradientStop Offset="1" Color="#80FFFFFF" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="GlassShineBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Offset="0" Color="#66FFFFFF" />
+      <GradientStop Offset="1" Color="#00FFFFFF" />
+    </LinearGradientBrush>
+
+    <!-- přepsání barev textových polí z Fluent tématu -->
+    <SolidColorBrush x:Key="TextControlBackground" Color="#E6150B24" />
+    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#F2150B24" />
+    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#F2150B24" />
+    <SolidColorBrush x:Key="TextControlForeground" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="TextControlBorderBrush" Color="#8E7CA6" />
+    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#C589AA" />
+    <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#3FE0D0" />
+    <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#99E3D3EE" />
+    <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#99E3D3EE" />
+    <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#99E3D3EE" />
+  </Styles.Resources>
+
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource WindowGradient}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+
+  <!-- panel -->
+  <Style Selector="Border.panel">
+    <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="14" />
+  </Style>
+
+  <!-- banner -->
+  <Style Selector="Border.title">
+    <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="22,8" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontFamily" Value="{DynamicResource TitleFont}" />
+    <Setter Property="FontSize" Value="34" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+  </Style>
+
+  <!-- texty -->
+  <Style Selector="TextBlock.heading">
+    <Setter Property="FontFamily" Value="{DynamicResource TitleFont}" />
+    <Setter Property="FontSize" Value="18" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Foreground" Value="{DynamicResource TurquoiseBrush}" />
+    <Setter Property="Margin" Value="0,0,0,6" />
+  </Style>
+  <Style Selector="TextBlock.label">
+    <Setter Property="Foreground" Value="{DynamicResource LabelBrush}" />
+    <Setter Property="Margin" Value="0,10,0,4" />
+  </Style>
+  <Style Selector="TextBlock.mono">
+    <Setter Property="FontFamily" Value="Menlo, Consolas, monospace" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style Selector="TextBlock.error">
+    <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+  </Style>
+
+  <!-- víceřádková textová pole -->
+  <Style Selector="TextBox.area">
+    <Setter Property="AcceptsReturn" Value="True" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+  </Style>
+
+  <!-- tlačítka: Liquid Glass. Vlastní šablona (tělo, odlesk, obsah); barvy nastavují styly níže. -->
+  <Style Selector="Button">
+    <Setter Property="MinWidth" Value="150" />
+    <Setter Property="Padding" Value="22,10" />
+    <Setter Property="FontFamily" Value="{DynamicResource TitleFont}" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="RenderTransform" Value="none" />
+    <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Border x:Name="GlassBody" CornerRadius="24" BorderThickness="1.2" />
+          <Grid RowDefinitions="*,*" Margin="3,3,3,3">
+            <Border x:Name="GlassShine" Grid.Row="0" CornerRadius="21,21,6,6" IsHitTestVisible="False" />
+          </Grid>
+          <ContentPresenter x:Name="GlassContent"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Padding="{TemplateBinding Padding}"
+                            Foreground="{TemplateBinding Foreground}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="Button /template/ Border#GlassBody">
+    <Setter Property="Background" Value="{DynamicResource GlassMagentaBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassEdgeBrush}" />
+  </Style>
+  <Style Selector="Button /template/ Border#GlassShine">
+    <Setter Property="Background" Value="{DynamicResource GlassShineBrush}" />
+  </Style>
+
+  <Style Selector="Button:pointerover">
+    <Setter Property="RenderTransform" Value="scale(1.03)" />
+  </Style>
+  <Style Selector="Button:pointerover /template/ Border#GlassBody">
+    <Setter Property="Background" Value="{DynamicResource GlassMagentaHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassEdgeHoverBrush}" />
+  </Style>
+  <Style Selector="Button:pressed">
+    <Setter Property="RenderTransform" Value="scale(0.97)" />
+  </Style>
+  <Style Selector="Button:disabled">
+    <Setter Property="Opacity" Value="0.45" />
+  </Style>
+
+  <!-- oranžové sklo s tmavým textem -->
+  <Style Selector="Button.secondary">
+    <Setter Property="Foreground" Value="{DynamicResource DarkTextBrush}" />
+  </Style>
+  <Style Selector="Button.secondary /template/ Border#GlassBody">
+    <Setter Property="Background" Value="{DynamicResource GlassOrangeBrush}" />
+  </Style>
+  <Style Selector="Button.secondary:pointerover /template/ Border#GlassBody">
+    <Setter Property="Background" Value="{DynamicResource GlassOrangeHoverBrush}" />
+  </Style>
+</Styles>
